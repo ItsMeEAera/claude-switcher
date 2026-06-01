@@ -7,7 +7,7 @@
 
 A tiny, fast TUI for switching Claude Code API profiles.
 
-`claude-switcher` lets you keep multiple API endpoints and keys, then switch between them with a single `cw` command. It is built for macOS terminals, Claude Code, and proxy-compatible Anthropic-style APIs.
+`claude-switcher` lets you keep multiple API endpoints and keys, then switch between them with a single `cw` command. API keys stay in macOS Keychain; the profile file only stores endpoint metadata and Keychain references.
 
 ![TUI preview](assets/tui-preview.svg)
 
@@ -22,13 +22,17 @@ export ANTHROPIC_API_KEY=sk-your-key
 
 `claude-switcher` turns that into a profile picker with add/edit/delete, masked keys, and live endpoint checks.
 
+## Security Model
+
+`claude-switcher` stores API keys in **macOS Keychain**. The JSON config contains profile names, normalized endpoints, and `key_ref` values only. Older configs that still contain `api_key` are migrated automatically on first load.
+
 ## Features
 
 - Interactive terminal UI for profiles
 - Add, edit, delete, and switch profiles
 - Animated endpoint checks
 - API keys are masked in the interface
-- API keys are stored in macOS Keychain
+- API keys are stored in macOS Keychain, not plaintext JSON
 - Shell-safe `export` generation
 - Automatic endpoint normalization
 - macOS-friendly single Go binary

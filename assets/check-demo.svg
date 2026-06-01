@@ -1,38 +1,47 @@
-<svg width="920" height="360" viewBox="0 0 920 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="claude-switcher animated check command demo">
-  <rect width="920" height="360" fill="#0b0c10"/>
-  <rect x="54" y="44" width="812" height="268" rx="18" fill="#101014" stroke="#2a2d3a"/>
+<svg width="920" height="360" viewBox="0 0 920 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="claude-switcher terminal check demo">
+  <rect width="920" height="360" fill="#080808"/>
+  <rect x="42" y="36" width="836" height="288" rx="10" fill="#0c0c0c" stroke="#2b2b2b"/>
 
-  <circle cx="88" cy="76" r="7" fill="#ff5f57"/>
-  <circle cx="112" cy="76" r="7" fill="#ffbd2e"/>
-  <circle cx="136" cy="76" r="7" fill="#28c840"/>
-
-  <text x="78" y="126" fill="#f5f7fb" font-family="Menlo, Consolas, monospace" font-size="25" font-weight="700">claude-switcher</text>
-  <text x="302" y="126" fill="#7f8490" font-family="Menlo, Consolas, monospace" font-size="18">checking endpoints</text>
+  <text x="68" y="78" fill="#6a6a6a" font-family="Menlo, Consolas, monospace" font-size="17">$ cw check</text>
+  <text x="68" y="120" fill="#f2f2f2" font-family="Menlo, Consolas, monospace" font-size="24" font-weight="700">claude-switcher</text>
+  <text x="294" y="120" fill="#777" font-family="Menlo, Consolas, monospace" font-size="18">checking endpoints</text>
 
   <g>
-    <text x="92" y="178" fill="#67e480" font-family="Menlo, Consolas, monospace" font-size="23">&#10003; online</text>
-    <text x="246" y="178" fill="#c9d1d9" font-family="Menlo, Consolas, monospace" font-size="23">primary</text>
-    <text x="246" y="210" fill="#7f8490" font-family="Menlo, Consolas, monospace" font-size="19">api.primary.example</text>
-    <circle cx="82" cy="170" r="4" fill="#67e480">
-      <animate attributeName="r" values="3;6;3" dur="1.4s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.35;1;0.35" dur="1.4s" repeatCount="indefinite"/>
-    </circle>
+    <text x="68" y="176" fill="#67e480" font-family="Menlo, Consolas, monospace" font-size="23">✓ online</text>
+    <text x="208" y="176" fill="#d8d8d8" font-family="Menlo, Consolas, monospace" font-size="23">primary</text>
+    <text x="208" y="208" fill="#777" font-family="Menlo, Consolas, monospace" font-size="19">api.primary.example</text>
   </g>
 
   <g>
-    <text x="92" y="258" fill="#7f8490" font-family="Menlo, Consolas, monospace" font-size="23">
-      <tspan>checking</tspan>
-      <animate attributeName="opacity" values="0.25;1;0.25" dur="1.1s" repeatCount="indefinite"/>
+    <text x="68" y="264" fill="#777" font-family="Menlo, Consolas, monospace" font-size="23">⠋ checking
+      <animate attributeName="opacity" values="1;0;0;0;0;0;0;0" dur="1s" repeatCount="indefinite"/>
     </text>
-    <text x="246" y="258" fill="#c9d1d9" font-family="Menlo, Consolas, monospace" font-size="23">backup</text>
-    <text x="246" y="290" fill="#7f8490" font-family="Menlo, Consolas, monospace" font-size="19">api.backup.example</text>
-
-    <rect x="92" y="276" width="0" height="4" rx="2" fill="#7dd3fc">
-      <animate attributeName="width" values="0;118;0" dur="1.6s" repeatCount="indefinite"/>
-    </rect>
-
-    <text x="92" y="258" fill="#67e480" font-family="Menlo, Consolas, monospace" font-size="23" opacity="0">&#10003; online
-      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.55;0.7;0.9;1" dur="3s" repeatCount="indefinite"/>
+    <text x="68" y="264" fill="#777" font-family="Menlo, Consolas, monospace" font-size="23" opacity="0">⠙ checking
+      <animate attributeName="opacity" values="0;1;0;0;0;0;0;0" dur="1s" repeatCount="indefinite"/>
     </text>
+    <text x="68" y="264" fill="#777" font-family="Menlo, Consolas, monospace" font-size="23" opacity="0">⠹ checking
+      <animate attributeName="opacity" values="0;0;1;0;0;0;0;0" dur="1s" repeatCount="indefinite"/>
+    </text>
+    <text x="68" y="264" fill="#777" font-family="Menlo, Consolas, monospace" font-size="23" opacity="0">⠸ checking
+      <animate attributeName="opacity" values="0;0;0;1;0;0;0;0" dur="1s" repeatCount="indefinite"/>
+    </text>
+    <text x="68" y="264" fill="#777" font-family="Menlo, Consolas, monospace" font-size="23" opacity="0">⠼ checking
+      <animate attributeName="opacity" values="0;0;0;0;1;0;0;0" dur="1s" repeatCount="indefinite"/>
+    </text>
+    <text x="68" y="264" fill="#777" font-family="Menlo, Consolas, monospace" font-size="23" opacity="0">⠴ checking
+      <animate attributeName="opacity" values="0;0;0;0;0;1;0;0" dur="1s" repeatCount="indefinite"/>
+    </text>
+    <text x="68" y="264" fill="#777" font-family="Menlo, Consolas, monospace" font-size="23" opacity="0">⠦ checking
+      <animate attributeName="opacity" values="0;0;0;0;0;0;1;0" dur="1s" repeatCount="indefinite"/>
+    </text>
+    <text x="68" y="264" fill="#777" font-family="Menlo, Consolas, monospace" font-size="23" opacity="0">⠧ checking
+      <animate attributeName="opacity" values="0;0;0;0;0;0;0;1" dur="1s" repeatCount="indefinite"/>
+    </text>
+
+    <text x="68" y="264" fill="#67e480" font-family="Menlo, Consolas, monospace" font-size="23" opacity="0">✓ online
+      <animate attributeName="opacity" values="0;0;0;1;1;0" keyTimes="0;0.55;0.62;0.7;0.88;1" dur="3.6s" repeatCount="indefinite"/>
+    </text>
+    <text x="208" y="264" fill="#d8d8d8" font-family="Menlo, Consolas, monospace" font-size="23">backup</text>
+    <text x="208" y="296" fill="#777" font-family="Menlo, Consolas, monospace" font-size="19">api.backup.example</text>
   </g>
 </svg>
