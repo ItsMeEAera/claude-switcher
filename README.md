@@ -1,0 +1,133 @@
+# claude-switcher
+
+![Go](https://img.shields.io/badge/Go-1.25+-00ADD8?style=for-the-badge&logo=go&logoColor=white)
+![Platform](https://img.shields.io/badge/platform-macOS-lightgrey?style=for-the-badge&logo=apple)
+![License](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)
+![Claude Code](https://img.shields.io/badge/Claude%20Code-profile%20switcher-7C3AED?style=for-the-badge)
+
+A tiny, fast TUI for switching Claude Code API profiles.
+
+`claude-switcher` lets you keep multiple API endpoints and keys, then switch between them with a single `cw` command. It is built for macOS terminals, Claude Code, and proxy-compatible Anthropic-style APIs.
+
+![TUI preview](assets/tui-preview.svg)
+
+## Why
+
+Switching Claude Code endpoints by hand gets old quickly:
+
+```sh
+export ANTHROPIC_BASE_URL=https://api.oneprovider.dev
+export ANTHROPIC_API_KEY=sk-your-key
+```
+
+`claude-switcher` turns that into a profile picker with add/edit/delete, masked keys, and live endpoint checks.
+
+## Features
+
+- Interactive terminal UI for profiles
+- Add, edit, delete, and switch profiles
+- Animated endpoint checks
+- API keys are masked in the interface
+- Shell-safe `export` generation
+- Automatic endpoint normalization
+- macOS-friendly single Go binary
+
+## Demo
+
+![Endpoint check demo](assets/check-demo.svg)
+
+## Install
+
+```sh
+git clone https://github.com/izernov19/claude-switcher.git
+cd claude-switcher
+make install
+```
+
+Then add the shell integration to your `~/.zshrc` or `~/.bashrc`:
+
+```sh
+eval "$(claude-switcher init)"
+```
+
+Restart your terminal, then run:
+
+```sh
+cw
+```
+
+## Commands
+
+| Command | Description |
+| --- | --- |
+| `cw` | Open the interactive TUI |
+| `cw add` | Open the add-profile form |
+| `cw list` | List configured profiles |
+| `cw use <name>` | Switch directly to a profile |
+| `cw check [name]` | Check one profile or all profiles |
+| `cw init` | Print shell integration |
+
+## Endpoint Rule
+
+Use the base host, not the full messages path:
+
+```sh
+https://api.oneprovider.dev
+```
+
+Do not use:
+
+```sh
+https://api.oneprovider.dev/v1
+```
+
+Claude Code appends `/v1/messages` internally. The tool also normalizes `/v1` when profiles are saved or exported, so accidental `/v1` suffixes do not create `/v1/v1/messages`.
+
+## How It Works
+
+The TUI renders to `stderr`, while shell exports are printed to `stdout`.
+
+That allows the `cw` shell function to evaluate only the environment changes:
+
+```sh
+cw() {
+    local output
+    output="$(command claude-switcher "$@")"
+    if [ $? -eq 0 ] && [ -n "$output" ]; then
+        eval "$output"
+    fi
+}
+```
+
+The selected profile sets:
+
+```sh
+ANTHROPIC_BASE_URL
+ANTHROPIC_API_KEY
+```
+
+## Important
+
+Claude Code reads environment variables when it starts. If Claude Code is already running, switch the profile first and then restart Claude Code from the same terminal session.
+
+## Config
+
+Profiles are stored at:
+
+```sh
+~/.config/claude-switcher/profiles.json
+```
+
+The file is written with user-only permissions.
+
+## Development
+
+```sh
+go test ./...
+make build
+make install
+```
+
+## License
+
+MIT

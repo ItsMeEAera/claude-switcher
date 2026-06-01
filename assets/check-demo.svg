@@ -1,0 +1,22 @@
+<svg width="920" height="360" viewBox="0 0 920 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="claude-switcher check command demo">
+  <rect width="920" height="360" fill="#0b0c10"/>
+  <rect x="54" y="44" width="812" height="268" rx="18" fill="#101014" stroke="#2a2d3a"/>
+
+  <circle cx="88" cy="76" r="7" fill="#ff5f57"/>
+  <circle cx="112" cy="76" r="7" fill="#ffbd2e"/>
+  <circle cx="136" cy="76" r="7" fill="#28c840"/>
+
+  <text x="78" y="126" fill="#f5f7fb" font-family="Menlo, Consolas, monospace" font-size="25" font-weight="700">claude-switcher</text>
+  <text x="302" y="126" fill="#7f8490" font-family="Menlo, Consolas, monospace" font-size="18">checking endpoints</text>
+
+  <text x="92" y="178" fill="#67e480" font-family="Menlo, Consolas, monospace" font-size="23">&#10003; online</text>
+  <text x="246" y="178" fill="#c9d1d9" font-family="Menlo, Consolas, monospace" font-size="23">funpay-1</text>
+  <text x="246" y="210" fill="#7f8490" font-family="Menlo, Consolas, monospace" font-size="19">api.vibecode-claude.online</text>
+
+  <text x="92" y="258" fill="#7f8490" font-family="Menlo, Consolas, monospace" font-size="23">
+    <tspan>checking</tspan>
+    <animate attributeName="opacity" values="0.25;1;0.25" dur="1.2s" repeatCount="indefinite"/>
+  </text>
+  <text x="246" y="258" fill="#c9d1d9" font-family="Menlo, Consolas, monospace" font-size="23">oneprovider-170$</text>
+  <text x="246" y="290" fill="#7f8490" font-family="Menlo, Consolas, monospace" font-size="19">api.oneprovider.dev</text>
+</svg>

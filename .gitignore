@@ -1,0 +1,7 @@
+.DS_Store
+claude-switcher
+*.log
+*.tmp
+*.test
+dist/
+build/

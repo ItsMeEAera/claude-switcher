@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 )
 
 type Profile struct {
@@ -40,6 +41,9 @@ func Load() (*Config, error) {
 	if err := json.Unmarshal(data, &cfg); err != nil {
 		return nil, err
 	}
+	for i := range cfg.Profiles {
+		cfg.Profiles[i].BaseURL = NormalizeBaseURL(cfg.Profiles[i].BaseURL)
+	}
 	return &cfg, nil
 }
 
@@ -72,6 +76,7 @@ func (c *Config) AddProfile(p Profile) error {
 	if c.FindProfile(p.Name) != nil {
 		return fmt.Errorf("profile %q already exists", p.Name)
 	}
+	p.BaseURL = NormalizeBaseURL(p.BaseURL)
 	c.Profiles = append(c.Profiles, p)
 	return nil
 }
@@ -95,4 +100,13 @@ func (c *Config) SetActive(name string) error {
 	}
 	c.Active = name
 	return nil
+}
+
+func NormalizeBaseURL(baseURL string) string {
+	base := strings.TrimSpace(baseURL)
+	base = strings.TrimRight(base, "/")
+	if strings.HasSuffix(base, "/v1") {
+		base = strings.TrimSuffix(base, "/v1")
+	}
+	return strings.TrimRight(base, "/")
 }

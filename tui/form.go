@@ -36,7 +36,7 @@ func newForm(name, url, key string, editing bool) FormModel {
 	nameInput.SetValue(name)
 
 	urlInput := textinput.New()
-	urlInput.Placeholder = "https://api.example.com/v1"
+	urlInput.Placeholder = "https://api.example.com"
 	urlInput.CharLimit = 256
 	urlInput.Width = 50
 	urlInput.SetValue(url)
@@ -69,7 +69,7 @@ func (m FormModel) Profile() *config.Profile {
 	}
 	return &config.Profile{
 		Name:    strings.TrimSpace(m.inputs[0].Value()),
-		BaseURL: strings.TrimSpace(m.inputs[1].Value()),
+		BaseURL: config.NormalizeBaseURL(m.inputs[1].Value()),
 		APIKey:  strings.TrimSpace(m.inputs[2].Value()),
 	}
 }

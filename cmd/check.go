@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/a123/claude-switcher/api"
 	"github.com/a123/claude-switcher/config"
 	"github.com/a123/claude-switcher/tui"
+	tea "github.com/charmbracelet/bubbletea"
 )
 
 func runCheck(name string) {
@@ -32,20 +32,16 @@ func runCheck(name string) {
 		profiles = cfg.Profiles
 	}
 
-	hasError := false
-	for _, p := range profiles {
-		fmt.Fprintf(os.Stderr, "  %s checking %s...", tui.ActiveStyle.Render("⠋"), p.Name)
-		err := api.CheckEndpoint(p.BaseURL, p.APIKey)
-		fmt.Fprint(os.Stderr, "\r")
-		if err != nil {
-			fmt.Fprintf(os.Stderr, "  %s %s — %s\n", tui.ErrorStyle.Render("✗"), p.Name, tui.ErrorStyle.Render(err.Error()))
-			hasError = true
-		} else {
-			fmt.Fprintf(os.Stderr, "  %s %s\n", tui.SuccessStyle.Render("✓"), p.Name)
-		}
+	m := tui.NewCheck(profiles)
+	p := tea.NewProgram(m, tea.WithOutput(os.Stderr))
+	result, err := p.Run()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "error: %v\n", err)
+		os.Exit(1)
 	}
 
-	if hasError {
+	final := result.(tui.CheckModel)
+	if final.HasErrors() {
 		os.Exit(1)
 	}
 }

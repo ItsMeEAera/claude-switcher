@@ -9,7 +9,7 @@ import (
 
 func ExportCommands(p *config.Profile) string {
 	var b strings.Builder
-	b.WriteString(fmt.Sprintf("export ANTHROPIC_BASE_URL=%s\n", quote(p.BaseURL)))
+	b.WriteString(fmt.Sprintf("export ANTHROPIC_BASE_URL=%s\n", quote(config.NormalizeBaseURL(p.BaseURL))))
 	b.WriteString(fmt.Sprintf("export ANTHROPIC_API_KEY=%s\n", quote(p.APIKey)))
 	return b.String()
 }
