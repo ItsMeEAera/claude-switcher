@@ -16,7 +16,7 @@ A tiny, fast TUI for switching Claude Code API profiles.
 Switching Claude Code endpoints by hand gets old quickly:
 
 ```sh
-export ANTHROPIC_BASE_URL=https://api.oneprovider.dev
+export ANTHROPIC_BASE_URL=https://api.example.com
 export ANTHROPIC_API_KEY=sk-your-key
 ```
 
@@ -72,13 +72,13 @@ cw
 Use the base host, not the full messages path:
 
 ```sh
-https://api.oneprovider.dev
+https://api.example.com
 ```
 
 Do not use:
 
 ```sh
-https://api.oneprovider.dev/v1
+https://api.example.com/v1
 ```
 
 Claude Code appends `/v1/messages` internally. The tool also normalizes `/v1` when profiles are saved or exported, so accidental `/v1` suffixes do not create `/v1/v1/messages`.
