@@ -22,7 +22,8 @@ Key constraint: TUI output must render to `stderr`, and shell export commands mu
 
 - `cmd/` — subcommand routing and command handlers.
 - `tui/` — Bubbletea models. `app.go` is the main profile hub, `check.go` is the animated check screen, `form.go` is the add/edit profile form, and `styles.go` owns Lipgloss styles.
-- `config/` — profile storage in `~/.config/claude-switcher/profiles.json`, atomic saves, endpoint normalization.
+- `config/` — profile metadata in `~/.config/claude-switcher/profiles.json`, atomic saves, endpoint normalization.
+- `keychain/` — macOS Keychain access for API keys.
 - `shell/` — shell-safe export generation for `ANTHROPIC_BASE_URL` and `ANTHROPIC_API_KEY`.
 - `api/` — connectivity checks against Anthropic-compatible `/v1/messages`.
 - `assets/` — README visual previews.
@@ -32,10 +33,14 @@ Key constraint: TUI output must render to `stderr`, and shell export commands mu
 Claude Code appends `/v1/messages` internally. Store and export base hosts such as:
 
 ```bash
-https://api.oneprovider.dev
+https://api.example.com
 ```
 
 The config and shell layers normalize accidental `/v1` suffixes.
+
+## Secret Storage
+
+API keys are stored in macOS Keychain through `keychain/`. The profile JSON stores `key_ref`, not raw keys. Older configs with `api_key` are migrated by `cmd/loadConfig()` and then saved without raw keys.
 
 ## Shell Integration
 

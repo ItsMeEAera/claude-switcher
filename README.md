@@ -28,6 +28,7 @@ export ANTHROPIC_API_KEY=sk-your-key
 - Add, edit, delete, and switch profiles
 - Animated endpoint checks
 - API keys are masked in the interface
+- API keys are stored in macOS Keychain
 - Shell-safe `export` generation
 - Automatic endpoint normalization
 - macOS-friendly single Go binary
@@ -110,6 +111,29 @@ ANTHROPIC_API_KEY
 
 Claude Code reads environment variables when it starts. If Claude Code is already running, switch the profile first and then restart Claude Code from the same terminal session.
 
+## Security
+
+API keys are stored in macOS Keychain, not in the profile JSON file.
+
+The config file only keeps profile metadata:
+
+```json
+{
+  "profiles": [
+    {
+      "name": "primary",
+      "base_url": "https://api.example.com",
+      "key_ref": "profile:primary"
+    }
+  ],
+  "active": "primary"
+}
+```
+
+If an older config contains `api_key`, `claude-switcher` migrates it to Keychain automatically and rewrites the config without the key.
+
+The selected key still has to be exported into the current shell as `ANTHROPIC_API_KEY`, because that is how Claude Code receives credentials.
+
 ## Config
 
 Profiles are stored at:
@@ -118,7 +142,7 @@ Profiles are stored at:
 ~/.config/claude-switcher/profiles.json
 ```
 
-The file is written with user-only permissions.
+The file is written with user-only permissions and does not contain API keys after migration.
 
 ## Development
 

@@ -10,7 +10,7 @@ import (
 )
 
 func runCheck(name string) {
-	cfg, err := config.Load()
+	cfg, err := loadConfig()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "error loading config: %v\n", err)
 		os.Exit(1)
@@ -30,6 +30,10 @@ func runCheck(name string) {
 			os.Exit(1)
 		}
 		profiles = cfg.Profiles
+	}
+	if err := hydrateProfiles(profiles); err != nil {
+		fmt.Fprintf(os.Stderr, "error loading keychain: %v\n", err)
+		os.Exit(1)
 	}
 
 	m := tui.NewCheck(profiles)

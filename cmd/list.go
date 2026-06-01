@@ -4,12 +4,11 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/a123/claude-switcher/config"
 	"github.com/a123/claude-switcher/tui"
 )
 
 func runList() {
-	cfg, err := config.Load()
+	cfg, err := loadConfig()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "error loading config: %v\n", err)
 		os.Exit(1)
@@ -30,20 +29,12 @@ func runList() {
 			indicator = tui.InactiveStyle.Render("○")
 		}
 
-		masked := maskKeyShort(p.APIKey)
 		fmt.Fprintf(os.Stderr, "  %s %s  %s  %s\n",
 			indicator,
 			style.Render(p.Name),
 			tui.URLStyle.Render(p.BaseURL),
-			tui.URLStyle.Render(masked),
+			tui.URLStyle.Render("keychain"),
 		)
 	}
 	fmt.Fprintln(os.Stderr)
-}
-
-func maskKeyShort(key string) string {
-	if len(key) <= 8 {
-		return "****"
-	}
-	return key[:3] + "..." + key[len(key)-4:]
 }

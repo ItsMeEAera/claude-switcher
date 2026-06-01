@@ -9,7 +9,7 @@ import (
 )
 
 func runUse(name string) {
-	cfg, err := config.Load()
+	cfg, err := loadConfig()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "error loading config: %v\n", err)
 		os.Exit(1)
@@ -26,6 +26,10 @@ func runUse(name string) {
 	}
 
 	profile := cfg.FindProfile(name)
+	if err := hydrateProfile(profile); err != nil {
+		fmt.Fprintf(os.Stderr, "error loading keychain: %v\n", err)
+		os.Exit(1)
+	}
 	fmt.Fprintf(os.Stderr, "  switched to %q\n", name)
 	fmt.Print(shell.ExportCommands(profile))
 }

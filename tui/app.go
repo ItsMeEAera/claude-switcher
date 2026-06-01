@@ -6,6 +6,7 @@ import (
 
 	"github.com/a123/claude-switcher/api"
 	"github.com/a123/claude-switcher/config"
+	"github.com/a123/claude-switcher/keychain"
 	"github.com/charmbracelet/bubbles/spinner"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
@@ -173,14 +174,39 @@ func (m AppModel) updateForm(msg tea.Msg) (tea.Model, tea.Cmd) {
 		}
 		profile := m.form.Profile()
 		if profile != nil {
+			if profile.KeyRef == "" {
+				profile.KeyRef = config.KeyRefForName(profile.Name)
+			}
 			if m.state == StateEdit {
+				if m.editTarget != profile.Name && m.cfg.FindProfile(profile.Name) != nil {
+					m.form.err = fmt.Sprintf("profile %q already exists", profile.Name)
+					m.form.done = false
+					return m, nil
+				}
+				if err := keychain.Set(profile.KeyRef, profile.APIKey); err != nil {
+					m.form.err = fmt.Sprintf("keychain error: %v", err)
+					m.form.done = false
+					return m, nil
+				}
+				if old := m.cfg.FindProfile(m.editTarget); old != nil && old.KeyRef != "" && old.KeyRef != profile.KeyRef {
+					_ = keychain.Delete(old.KeyRef)
+				}
 				m.cfg.DeleteProfile(m.editTarget)
 				m.cfg.Profiles = append(m.cfg.Profiles, *profile)
 				if m.cfg.Active == m.editTarget {
 					m.cfg.Active = profile.Name
 				}
 			} else {
-				m.cfg.AddProfile(*profile)
+				if err := m.cfg.AddProfile(*profile); err != nil {
+					m.form.err = err.Error()
+					m.form.done = false
+					return m, nil
+				}
+				if err := keychain.Set(profile.KeyRef, profile.APIKey); err != nil {
+					m.form.err = fmt.Sprintf("keychain error: %v", err)
+					m.form.done = false
+					return m, nil
+				}
 				if m.cfg.Active == "" {
 					m.cfg.Active = profile.Name
 				}
@@ -205,8 +231,13 @@ func (m AppModel) updateDelete(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case tea.KeyMsg:
 		switch msg.String() {
 		case "y", "Y":
-			name := m.cfg.Profiles[m.cursor].Name
+			p := m.cfg.Profiles[m.cursor]
+			name := p.Name
 			m.cfg.DeleteProfile(name)
+			if p.KeyRef == "" {
+				p.KeyRef = config.KeyRefForName(p.Name)
+			}
+			_ = keychain.Delete(p.KeyRef)
 			delete(m.statuses, name)
 			config.Save(m.cfg)
 			if m.cursor >= len(m.cfg.Profiles) && m.cursor > 0 {

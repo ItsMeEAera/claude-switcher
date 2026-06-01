@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/a123/claude-switcher/config"
 	"github.com/a123/claude-switcher/shell"
 	"github.com/a123/claude-switcher/tui"
 	tea "github.com/charmbracelet/bubbletea"
@@ -23,9 +22,13 @@ func runDelete() {
 }
 
 func runApp(initialState tui.AppState) {
-	cfg, err := config.Load()
+	cfg, err := loadConfig()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "error loading config: %v\n", err)
+		os.Exit(1)
+	}
+	if err := hydrateConfig(cfg); err != nil {
+		fmt.Fprintf(os.Stderr, "error loading keychain: %v\n", err)
 		os.Exit(1)
 	}
 
