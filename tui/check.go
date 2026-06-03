@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/a123/claude-switcher/api"
-	"github.com/a123/claude-switcher/config"
+	"github.com/ItsMeEAera/claude-switcher/api"
+	"github.com/ItsMeEAera/claude-switcher/config"
 	"github.com/charmbracelet/bubbles/spinner"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"

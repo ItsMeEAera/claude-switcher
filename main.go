@@ -1,6 +1,6 @@
 package main
 
-import "github.com/a123/claude-switcher/cmd"
+import "github.com/ItsMeEAera/claude-switcher/cmd"
 
 func main() {
 	cmd.Execute()

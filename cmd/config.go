@@ -3,8 +3,8 @@ package cmd
 import (
 	"fmt"
 
-	"github.com/a123/claude-switcher/config"
-	"github.com/a123/claude-switcher/keychain"
+	"github.com/ItsMeEAera/claude-switcher/config"
+	"github.com/ItsMeEAera/claude-switcher/keychain"
 )
 
 func loadConfig() (*config.Config, error) {

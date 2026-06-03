@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/a123/claude-switcher/config"
-	"github.com/a123/claude-switcher/tui"
+	"github.com/ItsMeEAera/claude-switcher/config"
+	"github.com/ItsMeEAera/claude-switcher/tui"
 	tea "github.com/charmbracelet/bubbletea"
 )
 

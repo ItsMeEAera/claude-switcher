@@ -10,7 +10,7 @@ make build
 make install
 ```
 
-`make install` writes the binary to `~/.local/bin/claude-switcher` by default.
+`make install` writes the binary to `~/.local/bin/claude-switcher` by default on Unix-like systems.
 
 ## Architecture
 
@@ -23,7 +23,7 @@ Key constraint: TUI output must render to `stderr`, and shell export commands mu
 - `cmd/` — subcommand routing and command handlers.
 - `tui/` — Bubbletea models. `app.go` is the main profile hub, `check.go` is the animated check screen, `form.go` is the add/edit profile form, and `styles.go` owns Lipgloss styles.
 - `config/` — profile metadata in `~/.config/claude-switcher/profiles.json`, atomic saves, endpoint normalization.
-- `keychain/` — macOS Keychain access for API keys.
+- `keychain/` — OS credential store access for API keys (macOS Keychain, Windows Credential Manager, Linux Secret Service).
 - `shell/` — shell-safe export generation for `ANTHROPIC_BASE_URL` and `ANTHROPIC_API_KEY`.
 - `api/` — connectivity checks against Anthropic-compatible `/v1/messages`.
 - `assets/` — README visual previews.
@@ -40,7 +40,7 @@ The config and shell layers normalize accidental `/v1` suffixes.
 
 ## Secret Storage
 
-API keys are stored in macOS Keychain through `keychain/`. The profile JSON stores `key_ref`, not raw keys. Older configs with `api_key` are migrated by `cmd/loadConfig()` and then saved without raw keys.
+API keys are stored in the OS credential store through `keychain/`. The profile JSON stores `key_ref`, not raw keys. Older configs with `api_key` are migrated by `cmd/loadConfig()` and then saved without raw keys.
 
 ## Shell Integration
 
@@ -51,3 +51,9 @@ eval "$(claude-switcher init)"
 ```
 
 That defines `cw()`, which evals only the binary's stdout.
+
+PowerShell users can use:
+
+```powershell
+claude-switcher init powershell | Out-String | Invoke-Expression
+```

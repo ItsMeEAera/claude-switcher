@@ -1,0 +1,92 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build ${{ matrix.goos }} ${{ matrix.goarch }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - goos: darwin
+            goarch: arm64
+            archive: tar.gz
+          - goos: darwin
+            goarch: amd64
+            archive: tar.gz
+          - goos: linux
+            goarch: amd64
+            archive: tar.gz
+          - goos: windows
+            goarch: amd64
+            archive: zip
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Build
+        env:
+          GOOS: ${{ matrix.goos }}
+          GOARCH: ${{ matrix.goarch }}
+          CGO_ENABLED: "0"
+        run: |
+          mkdir -p dist
+          name="claude-switcher-${GOOS}-${GOARCH}"
+          bin="dist/${name}"
+          if [ "${GOOS}" = "windows" ]; then
+            bin="${bin}.exe"
+          fi
+          go build -trimpath -ldflags="-s -w" -o "${bin}" .
+
+      - name: Package tar.gz
+        if: matrix.archive == 'tar.gz'
+        run: |
+          name="claude-switcher-${{ matrix.goos }}-${{ matrix.goarch }}"
+          tar -C dist -czf "dist/${name}.tar.gz" "${name}"
+          rm "dist/${name}"
+
+      - name: Package zip
+        if: matrix.archive == 'zip'
+        run: |
+          name="claude-switcher-${{ matrix.goos }}-${{ matrix.goarch }}"
+          cd dist
+          zip "${name}.zip" "${name}.exe"
+          rm "${name}.exe"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: claude-switcher-${{ matrix.goos }}-${{ matrix.goarch }}
+          path: dist/*
+
+  release:
+    name: Publish GitHub Release
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true

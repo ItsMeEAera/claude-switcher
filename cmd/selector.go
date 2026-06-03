@@ -4,8 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/a123/claude-switcher/shell"
-	"github.com/a123/claude-switcher/tui"
+	"github.com/ItsMeEAera/claude-switcher/tui"
 	tea "github.com/charmbracelet/bubbletea"
 )
 
@@ -46,5 +45,5 @@ func runApp(initialState tui.AppState) {
 		os.Exit(1)
 	}
 
-	fmt.Print(shell.ExportCommands(selected))
+	fmt.Print(exportCommands(selected))
 }

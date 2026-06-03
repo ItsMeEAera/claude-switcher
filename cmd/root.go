@@ -33,7 +33,11 @@ func Execute() {
 		}
 		runCheck(name)
 	case "init":
-		runInit()
+		shellName := ""
+		if len(args) > 1 {
+			shellName = args[1]
+		}
+		runInit(shellName)
 	case "help", "--help", "-h":
 		printHelp()
 	default:
@@ -52,5 +56,7 @@ Commands:
   cw list         list all profiles
   cw use <name>   switch to a profile directly
   cw check [name] test API connectivity
-  cw init         output shell function for installation`)
+  cw init         output zsh/bash shell function
+  cw init powershell
+                  output PowerShell function`)
 }

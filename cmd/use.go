@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/a123/claude-switcher/config"
-	"github.com/a123/claude-switcher/shell"
+	"github.com/ItsMeEAera/claude-switcher/config"
+	"github.com/ItsMeEAera/claude-switcher/shell"
 )
 
 func runUse(name string) {
@@ -31,5 +31,12 @@ func runUse(name string) {
 		os.Exit(1)
 	}
 	fmt.Fprintf(os.Stderr, "  switched to %q\n", name)
-	fmt.Print(shell.ExportCommands(profile))
+	fmt.Print(exportCommands(profile))
+}
+
+func exportCommands(profile *config.Profile) string {
+	if os.Getenv("CW_SHELL") == "powershell" {
+		return shell.ExportPowerShellCommands(profile)
+	}
+	return shell.ExportCommands(profile)
 }

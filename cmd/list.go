@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/a123/claude-switcher/tui"
+	"github.com/ItsMeEAera/claude-switcher/tui"
 )
 
 func runList() {
